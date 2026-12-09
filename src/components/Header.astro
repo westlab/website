@@ -1,7 +1,7 @@
 ---
 // Figma: Header（デスクトップ。研究内容・メンバーはホバーでドロップダウン）/
 // Header / Mobile (collapsed / menu open)
-import { t, type Lang } from '../i18n/ui';
+import { t, localizePath, counterpartPath, type Lang } from '../i18n/ui';
 import { getNavItems, isWithin } from '../lib/nav';
 import SearchBox from './SearchBox.astro';
 
@@ -11,6 +11,13 @@ interface Props {
 
 const { lang = 'ja' } = Astro.props;
 const path = Astro.url.pathname;
+// 言語切り替え。現在の言語は aria-current 付きの非リンク、もう一方は同じページへのリンク
+const langs = (['ja', 'en'] as const).map((code) => ({
+  code,
+  label: code === 'ja' ? 'JP' : 'EN',
+  current: code === lang,
+  href: counterpartPath(path, code),
+}));
 
 // 現在のページそのものは "page"、配下のページを表示中の親項目は "true"
 const isPage = (href: string) => path === href;
@@ -27,7 +34,7 @@ const items = (await getNavItems(lang)).map((item) => {
 
 <header class="site-header">
   <div class="bar">
-    <a class="logo" href="/">
+    <a class="logo" href={localizePath(lang, '/')}>
       <img src="/images/logo/header-logo.png" alt="West Lab — Computing and Networking" lang="en" />
     </a>
 
@@ -56,8 +63,13 @@ const items = (await getNavItems(lang)).map((item) => {
       </nav>
 
       <div class="lang-toggle" aria-label="Language">
-        <span class:list={['lang-option', { active: lang === 'ja' }]}>JP</span>
-        <span class:list={['lang-option', { active: lang === 'en' }]}>EN</span>
+        {langs.map((l) =>
+          l.current ? (
+            <span class="lang-option active" aria-current="true">{l.label}</span>
+          ) : (
+            <a class="lang-option" href={l.href} hreflang={l.code} lang={l.code}>{l.label}</a>
+          ),
+        )}
       </div>
 
       <SearchBox
@@ -69,9 +81,16 @@ const items = (await getNavItems(lang)).map((item) => {
       />
 
       <div class="lang-compact t-ui-small">
-        <span class:list={{ active: lang === 'ja' }}>JP</span>
-        <span class="sep">/</span>
-        <span class:list={{ active: lang === 'en' }}>EN</span>
+        {langs.map((l, i) => (
+          <>
+            {i > 0 && <span class="sep">/</span>}
+            {l.current ? (
+              <span class="active" aria-current="true">{l.label}</span>
+            ) : (
+              <a href={l.href} hreflang={l.code} lang={l.code}>{l.label}</a>
+            )}
+          </>
+        ))}
       </div>
 
       <button
@@ -190,21 +209,28 @@ const items = (await getNavItems(lang)).map((item) => {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    /* ロゴとナビの間の最小の間隔（画面が狭いとき） */
+    gap: 15px;
     height: var(--header-height);
-    padding: 0 40px;
+    padding: 0 10px;
     border-bottom: 1px solid var(--color-border);
   }
 
+  /* ロゴは縮めない。幅が足りないときは検索欄が縮む */
+  .logo {
+    flex-shrink: 0;
+  }
+
   .logo img {
-    width: 260px;
-    height: 64px;
+    width: 200px;
+    height: 49px;
     object-fit: contain;
   }
 
   .nav-lang {
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 15px;
   }
 
   ul {
@@ -215,7 +241,7 @@ const items = (await getNavItems(lang)).map((item) => {
 
   .desktop-nav > ul {
     display: flex;
-    gap: 40px;
+    gap: 10px;
   }
 
   .nav-item {
@@ -327,12 +353,17 @@ const items = (await getNavItems(lang)).map((item) => {
   }
 
   .lang-option {
-    padding: 6px 14px;
+    padding: 4px 12px;
     border-radius: 4px;
     font-size: var(--type-ui-small-size);
     font-weight: 500;
     line-height: var(--type-ui-small-leading);
     color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  a.lang-option:hover {
+    color: var(--color-navy);
   }
 
   .lang-option.active {
@@ -341,9 +372,11 @@ const items = (await getNavItems(lang)).map((item) => {
     font-weight: 700;
   }
 
-  /* SearchBox は別コンポーネントなので、置き場所の要素の下で :global で指定する */
+  /* SearchBox は別コンポーネントなので :global で指定する。
+     幅が足りないときは 160px から縮む。120px は en の「Search」が欠けない最小幅（入力欄の消去ボタン分を含む） */
   .nav-lang :global(.header-search) {
-    width: 160px;
+    flex: 0 1 160px;
+    min-width: 120px;
     padding: 8px 12px;
   }
 
@@ -378,6 +411,11 @@ const items = (await getNavItems(lang)).map((item) => {
       display: flex;
       gap: 6px;
       color: var(--color-text-muted);
+    }
+
+    .lang-compact a {
+      color: inherit;
+      text-decoration: none;
     }
 
     .lang-compact .active {

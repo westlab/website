@@ -175,6 +175,8 @@ const links = defineCollection({
     items: z.array(
       z.object({
         label: z.string(),
+        // 英語ページ用の表示名。無ければ label を使う
+        label_en: z.string().optional(),
         // url が無い項目はリンクなしのテキストとして表示する
         url: z.string().optional(),
       }),
@@ -204,6 +206,9 @@ const pastResearch = defineCollection({
     seq,
     title_ja: z.string(),
     body_ja: z.string(),
+    // 英語ページ用。無ければ日本語を表示する
+    title_en: z.string().optional(),
+    body_en: z.string().optional(),
   }),
 });
 

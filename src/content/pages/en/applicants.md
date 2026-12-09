@@ -2,14 +2,14 @@
 title: Applicants
 ---
 
-To international students who wish to join our laboratory
+For international students who wish to join our laboratory
 
-## About laboratory assignment
+## Laboratory Assignment
 
-- Follow the information provided by University Academic Affairs to apply. Prior contact and an online interview with a professor are required for all applications.
-- Assignments will be terminated as soon as when the maximum number of lab member is reached.
+- To apply, follow the instructions provided by the university's Academic Affairs Office. All applicants must contact the professor in advance and have an online interview.
+- Applications close as soon as the lab reaches its maximum number of members.
 
-## Documents required for interviews
+## Documents Required for the Interview
 
 - CV
 - Research and study plan

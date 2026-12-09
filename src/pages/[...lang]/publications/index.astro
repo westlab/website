@@ -1,14 +1,15 @@
 ---
 // Figmaの "Publications Page" / "Publications Page (Mobile)" に対応。
 // 年度は3つのブロックに分け、Block Nav で切り替える（選択中のブロックだけ表示）。
-import { getSortedCollection } from '../../lib/content';
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import PublicationEntry from '../../components/PublicationEntry.astro';
-import { getNavPage, navPageProps } from '../../lib/pages';
-import { t } from '../../i18n/ui';
-import allowed from '../../data/allowed-values.json';
+import { getSortedCollection } from '../../../lib/content';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import PublicationEntry from '../../../components/PublicationEntry.astro';
+import { getNavPage, navPageProps } from '../../../lib/pages';
+import { t, langPaths, displayLabel, publicationCategoryLabels } from '../../../i18n/ui';
+import allowed from '../../../data/allowed-values.json';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 const suffix = t(lang, 'publications.fiscalYear');
 
 // 分類と並び順は src/data/allowed-values.json（警告スクリプト scripts/check-data-values.mjs と共通）。
@@ -28,7 +29,7 @@ const blocks = BLOCK_STARTS.map((start, i) => {
   const years = allYears.filter((y) => y >= start && y <= end);
   return {
     id: `${start}-${end}`,
-    label: `${start}〜${end}${suffix}`,
+    label: `${start}${lang === 'ja' ? '〜' : '–'}${end}${suffix}`,
     years: years.map((year) => {
       const inYear = publications.filter((p) => p.data.year === year);
       const categories = CATEGORY_ORDER.map((category) => ({
@@ -67,7 +68,7 @@ const activeId = blocks[blocks.length - 1].id;
             <div class="categories">
               {categories.map(({ category, entries }) => (
                 <div class="category">
-                  <h3 class="category-title t-item">{category}</h3>
+                  <h3 class="category-title t-item">{displayLabel(lang, publicationCategoryLabels, category)}</h3>
                   <ol class="entries">
                     {entries.map((entry, i) => (
                       <PublicationEntry index={i + 1} citation={entry.data.citation} />

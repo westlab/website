@@ -1,7 +1,7 @@
 ---
 // Figma: Search Box（虫眼鏡アイコン+入力欄）。ヘッダー（デスクトップ・モバイルメニュー）と検索結果ページで使う。
-// 送信すると /search/?q=... に移る。幅・高さ・内側の余白は置き場所ごとに違うので、呼び出し側が class で指定する。
-import { t, type Lang } from '../i18n/ui';
+// 送信すると /search/?q=...（en は /en/search/）に移る。幅・高さ・内側の余白は置き場所ごとに違うので、呼び出し側が class で指定する。
+import { t, localizePath, type Lang } from '../i18n/ui';
 
 interface Props {
   id: string; // input の id（同じページに複数置くので呼び出し側で分ける）
@@ -15,7 +15,7 @@ interface Props {
 const { id, label, placeholder, autocomplete, lang = 'ja', class: className } = Astro.props;
 ---
 
-<form class:list={['search-box', className]} action="/search/" role="search" aria-label={label}>
+<form class:list={['search-box', className]} action={localizePath(lang, '/search/')} role="search" aria-label={label}>
   <img src="/images/ui/icon-search.svg" alt="" width="16" height="16" />
   <label class="visually-hidden" for={id}>{t(lang, 'nav.search')}</label>
   <input id={id} class="t-ui" type="search" name="q" placeholder={placeholder} autocomplete={autocomplete} />

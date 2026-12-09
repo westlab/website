@@ -1,11 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import { getPageImage } from '../../lib/pages';
-import { getSite } from '../../lib/site';
-import { t } from '../../i18n/ui';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import { getPageImage } from '../../../lib/pages';
+import { getSite } from '../../../lib/site';
+import { t, langPaths, cohortLabel } from '../../../i18n/ui';
+import { localize } from '../../../lib/localize';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 const title = t(lang, 'nav.members.alumni');
 const image = await getPageImage('alumni');
 
@@ -13,14 +15,14 @@ const site = await getSite();
 const cohorts = (await getCollection('alumni')).sort((a, b) => b.data.cohort - a.data.cohort);
 ---
 
-<SubPageLayout title={title} description={site.page_descriptions.alumni.ja} image={image} lang={lang} maxWidth="none" gap={48} mobileGap={32}>
+<SubPageLayout title={title} description={site.page_descriptions.alumni[lang]} image={image} lang={lang} maxWidth="none" gap={48} mobileGap={32}>
   {cohorts.map((entry) => (
     <div class="cohort">
-      <h2 class="t-section">{entry.data.cohort}期</h2>
+      <h2 class="t-section">{cohortLabel(lang, entry.data.cohort)}</h2>
       <hr class="divider" />
       <ul class="names">
         {entry.data.names.map((person) => (
-          <li class="name t-emphasis">{person.name_ja}</li>
+          <li class="name t-emphasis">{localize(person, 'name', lang)}</li>
         ))}
       </ul>
     </div>

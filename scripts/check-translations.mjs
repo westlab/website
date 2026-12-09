@@ -10,7 +10,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
-import { join, basename } from 'node:path';
+import { join } from 'node:path';
 
 const PAIRS = [
   { label: 'research', ja: 'src/content/research/ja', en: 'src/content/research/en' },
@@ -29,9 +29,10 @@ function git(args) {
   }
 }
 
+// dir 配下の .md を、サブフォルダ（standardization/ など）も含めた相対パスで返す
 function mdFiles(dir) {
   try {
-    return readdirSync(dir).filter((f) => f.endsWith('.md'));
+    return readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.md'));
   } catch {
     return [];
   }
@@ -47,17 +48,17 @@ for (const { label, ja, en } of PAIRS) {
 
   for (const file of jaSet) {
     if (!enSet.has(file)) {
-      missingWarnings.push(`${label}/${basename(file, '.md')}: en 側のファイルが存在しない`);
+      missingWarnings.push(`${label}/${file.replace(/\.md$/, '')}: en 側のファイルが存在しない`);
       continue;
     }
     const enBody = readFileSync(join(en, file), 'utf8');
     if (enBody.includes(PLACEHOLDER_MARKER)) {
-      placeholderWarnings.push(`${label}/${basename(file, '.md')}: en が未翻訳のプレースホルダーのまま`);
+      placeholderWarnings.push(`${label}/${file.replace(/\.md$/, '')}: en が未翻訳のプレースホルダーのまま`);
     }
   }
   for (const file of enSet) {
     if (!jaSet.has(file)) {
-      missingWarnings.push(`${label}/${basename(file, '.md')}: ja 側のファイルが存在しない（en だけ残っている）`);
+      missingWarnings.push(`${label}/${file.replace(/\.md$/, '')}: ja 側のファイルが存在しない（en だけ残っている）`);
     }
   }
 }
@@ -94,9 +95,9 @@ if (base && head) {
 
     for (const [file, { jaChanged, enChanged }] of touched) {
       if (jaChanged && !enChanged) {
-        driftWarnings.push(`${label}/${basename(file, '.md')}: 今回の push で ja だけ変更されている（en が追従していない可能性）`);
+        driftWarnings.push(`${label}/${file.replace(/\.md$/, '')}: 今回の push で ja だけ変更されている（en が追従していない可能性）`);
       } else if (enChanged && !jaChanged) {
-        driftWarnings.push(`${label}/${basename(file, '.md')}: 今回の push で en だけ変更されている（ja との整合を確認）`);
+        driftWarnings.push(`${label}/${file.replace(/\.md$/, '')}: 今回の push で en だけ変更されている（ja との整合を確認）`);
       }
     }
   }

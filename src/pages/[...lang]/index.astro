@@ -1,15 +1,17 @@
 ---
 // Figma: Homepage / Homepage (Mobile)
 import { render } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import NavCard from '../components/NavCard.astro';
-import SideBand from '../components/SideBand.astro';
-import { getLocalizedDoc } from '../lib/content';
-import { getNavPages } from '../lib/pages';
-import { getSite } from '../lib/site';
-import { t } from '../i18n/ui';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NavCard from '../../components/NavCard.astro';
+import SideBand from '../../components/SideBand.astro';
+import { getLocalizedDoc } from '../../lib/content';
+import { getNavPages } from '../../lib/pages';
+import { getSite } from '../../lib/site';
+import { t, langPaths } from '../../i18n/ui';
+import { localize } from '../../lib/localize';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 
 const pages = await getNavPages();
 const site = await getSite();
@@ -17,7 +19,7 @@ const message = (await getLocalizedDoc('pagesContent', lang, 'homepage-message')
 const { Content: MessageContent } = await render(message);
 ---
 
-<BaseLayout title={site.title_ja} titleSuffix={false} description={site.description_ja} lang={lang}>
+<BaseLayout title={localize(site, 'title', lang)} titleSuffix={false} description={localize(site, 'description', lang)} lang={lang}>
   <section class="hero">
     <img class="backdrop" src="/images/homepage-hero.jpg" alt="" />
     <img class="photo-uncropped" src="/images/homepage-hero.jpg" alt="" />

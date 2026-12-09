@@ -1,12 +1,13 @@
 ---
 // Figma: Research Page / Research Page (Mobile)
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import ResearchTopicCard from '../../components/ResearchTopicCard.astro';
-import { getLocalizedList, getSortedCollection, renderLocalizedDoc } from '../../lib/content';
-import { getNavPage, navPageProps } from '../../lib/pages';
-import { t } from '../../i18n/ui';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import ResearchTopicCard from '../../../components/ResearchTopicCard.astro';
+import { getLocalizedList, getSortedCollection, renderLocalizedDoc } from '../../../lib/content';
+import { getNavPage, navPageProps } from '../../../lib/pages';
+import { t, langPaths } from '../../../i18n/ui';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 
 const page = await getNavPage('research');
 
@@ -36,8 +37,8 @@ const pastResearch = await getSortedCollection('pastResearch');
     <div class="qa-list">
       {pastResearch.map((item) => (
         <details class="qa-item">
-          <summary><span>{item.data.title_ja}</span></summary>
-          <p class="t-body">{item.data.body_ja}</p>
+          <summary><span>{item.data.title_en && lang === 'en' ? item.data.title_en : item.data.title_ja}</span></summary>
+          <p class="t-body">{lang === 'en' && item.data.body_en ? item.data.body_en : item.data.body_ja}</p>
         </details>
       ))}
     </div>

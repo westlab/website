@@ -3,14 +3,15 @@
 // 遷移元は Header の「研究内容」ドロップダウン内「研究紹介動画」。Nav Card を持たない独立ページなので
 // Page Title のタイトルは nav ラベルを使い、画像は pages.yaml（nav: false のレコード）から引く。
 // サムネイルは動画サービス側から取得する想定のため、ここでは暗色の枠+再生アイコンで表示する。
-import { getSortedCollection } from '../../lib/content';
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import VideoCard from '../../components/VideoCard.astro';
-import { getPageImage } from '../../lib/pages';
-import { getSite } from '../../lib/site';
-import { t } from '../../i18n/ui';
+import { getSortedCollection } from '../../../lib/content';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import VideoCard from '../../../components/VideoCard.astro';
+import { getPageImage } from '../../../lib/pages';
+import { getSite } from '../../../lib/site';
+import { t, langPaths } from '../../../i18n/ui';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 const heroImage = await getPageImage('videos');
 
 const site = await getSite();
@@ -18,7 +19,7 @@ const videos = await getSortedCollection('videos');
 const title = t(lang, 'nav.research.videos');
 ---
 
-<SubPageLayout title={title} description={site.page_descriptions.videos.ja} image={heroImage} lang={lang} gap={40}>
+<SubPageLayout title={title} description={site.page_descriptions.videos[lang]} image={heroImage} lang={lang} gap={40}>
   <p class="t-body lead">{t(lang, 'videos.lead')}</p>
   {videos.map((video) => <VideoCard video={video.data} lang={lang} />)}
 </SubPageLayout>
