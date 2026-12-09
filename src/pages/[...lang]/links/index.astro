@@ -1,9 +1,12 @@
 ---
-import { getSortedCollection } from '../../lib/content';
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import { getNavPage, navPageProps } from '../../lib/pages';
+import { getSortedCollection } from '../../../lib/content';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import { langPaths } from '../../../i18n/ui';
+import { localize } from '../../../lib/localize';
+import { getNavPage, navPageProps } from '../../../lib/pages';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 
 const page = await getNavPage('links');
 const categories = await getSortedCollection('links');
@@ -12,14 +15,14 @@ const categories = await getSortedCollection('links');
 <SubPageLayout {...navPageProps(page, lang)} lang={lang} clip>
   {categories.map((category) => (
     <div class="category">
-      <h2 class="t-section">{category.data.category_ja}</h2>
+      <h2 class="t-section">{localize(category.data, 'category', lang)}</h2>
       <ul class="t-body">
         {category.data.items.map((item) => (
           <li>
             {item.url ? (
-              <a href={item.url} target="_blank" rel="noopener">{item.label}</a>
+              <a href={item.url} target="_blank" rel="noopener">{(lang === 'en' && item.label_en) || item.label}</a>
             ) : (
-              <span class="plain">{item.label}</span>
+              <span class="plain">{(lang === 'en' && item.label_en) || item.label}</span>
             )}
           </li>
         ))}

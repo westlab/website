@@ -32,7 +32,7 @@
 
 ### 2. 繰り返しの本文コンテンツ（項目ごとに段落を持つ）
 
-対象：Research の研究トピック（日本語6項目、英語7項目。英語の「技術標準化」は国際標準化の英語ページができるまでのつなぎ）。各トピックはタイトルと長めの説明文を持つ。
+対象：Research の研究トピック（日英とも6項目）。各トピックはタイトルと長めの説明文を持つ。
 
 - Astro Content Collections で、1項目1ファイル、言語ごとにペアで持つ：`src/content/research/ja/network.md` と `src/content/research/en/network.md`
 - front matter：`title`, `order`, `icon`（アイコン種別のキーのみ）, `summary`（必須。カード用の要約）, `description`（任意。meta description。未指定なら summary）。詳細ページ上部の写真は `pages.yaml` に持つ（「画像の持ち方」参照）

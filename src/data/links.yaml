@@ -17,12 +17,16 @@
   category_en: Research-Related Content
   items:
     - label: アーバンデザインセンタみその(UDCMi)
+      label_en: "Urban Design Center Misono (UDCMi)"
       url: "http://www.misono-tm.org/udcmi/"
     - label: おもてなしICT協議会
+      label_en: "Omotenashi ICT Consortium"
       url: "http://www.omotenashi-ict.jp/"
     - label: 綱島スマートサステナブルタウン
+      label_en: "Tsunashima Sustainable Smart Town"
       url: "https://tsunashimasst.com/JP/"
     - label: "National Institute of Standards and Technology（NIST） Global City Teams Challenge: GCTC"
+      label_en: "National Institute of Standards and Technology (NIST) Global City Teams Challenge: GCTC"
       url: "https://pages.nist.gov/GCTC/"
 
 - id: partner-institutions
@@ -41,12 +45,16 @@
   category_en: Lab-Related
   items:
     - label: 慶應義塾大学
+      label_en: "Keio University"
       url: "https://www.keio.ac.jp/ja/"
     - label: 慶應義塾大学理工学部
+      label_en: "Faculty of Science and Technology, Keio University"
       url: "https://www.st.keio.ac.jp/"
     - label: 慶應義塾大学理工学部システムデザイン工学科
+      label_en: "Department of System Design Engineering, Keio University"
       url: "http://www.sd.keio.ac.jp/"
     - label: 人間・社会システム情報科学専攻オープンサイエンスカリキュラム
+      label_en: "Curriculum of Open Sciences, School of Informatics, Management, and Human Sciences"
       url: "https://www.keio.ac.jp/ja/st/department/human-society/"
 
 - id: academic-societies

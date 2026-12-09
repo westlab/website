@@ -2,26 +2,28 @@
 // Figma: Research Detail Page / Research Detail Page (Mobile)
 // 研究トピックの詳細ページ（カードの「詳しく見る」の遷移先）。パンくず、本文、前後トピックへのリンク。
 import { render } from 'astro:content';
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import { getLocalizedList } from '../../lib/content';
-import { getPageImage } from '../../lib/pages';
-import { t } from '../../i18n/ui';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import { getLocalizedList } from '../../../lib/content';
+import { getPageImage } from '../../../lib/pages';
+import { t, langPaths, localizePath } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
-  // 前後リンクは front matter の order 順
-  const topics = await getLocalizedList('research', 'ja');
-  return topics.map((topic, i) => ({
-    params: { slug: topic.slug },
-    props: { topic, prev: topics[i - 1], next: topics[i + 1] },
-  }));
+  // 前後リンクは front matter の order 順（同じ言語のトピックの中で）
+  return langPaths(async (lang) => {
+    const topics = await getLocalizedList('research', lang);
+    return topics.map((topic, i) => ({
+      params: { slug: topic.slug },
+      props: { topic, prev: topics[i - 1], next: topics[i + 1] },
+    }));
+  });
 }
 
-const lang = 'ja' as const;
-const { topic, prev, next } = Astro.props;
+const { lang, topic, prev, next } = Astro.props;
 const { Content } = await render(topic);
 // トピックごとの Page Title 画像（pages.yaml の research/<slug>）
-const heroImage = await getPageImage(`research/${topic.slug}`);
-const href = (slug: string) => `/research/${slug}/`;
+// pages.yaml に無いトピック（英語だけにあるファイルなど）は研究内容ページの画像で代用する
+const heroImage = await getPageImage(`research/${topic.slug}`).catch(() => getPageImage('research'));
+const href = (slug: string) => localizePath(lang, `/research/${slug}/`);
 ---
 
 <SubPageLayout

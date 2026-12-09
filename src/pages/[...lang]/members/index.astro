@@ -1,10 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
-import allowed from '../../data/allowed-values.json';
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import { getNavPage, navPageProps } from '../../lib/pages';
+import allowed from '../../../data/allowed-values.json';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import { langPaths, displayLabel, gradeLabels } from '../../../i18n/ui';
+import { localize } from '../../../lib/localize';
+import { getNavPage, navPageProps } from '../../../lib/pages';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 
 // Figma「Members Page」は 博士課程 / 修士課程 / 学部生 の3グループ構成。教授は掲載しない。
 // 区分と並び順は src/data/allowed-values.json（警告スクリプト scripts/check-data-values.mjs と共通）。
@@ -30,13 +33,13 @@ function splitByYear<T extends { year?: string }>(names: T[]): T[][] {
 <SubPageLayout {...navPageProps(page, lang)} lang={lang} maxWidth="none" mobileTop={64}>
   {groups.map((group) => (
     <div class="group">
-      <h2 class="t-section">{group.data.grade}</h2>
+      <h2 class="t-section">{displayLabel(lang, gradeLabels, group.data.grade)}</h2>
       <hr class="divider" />
       <div class="rows">
         {splitByYear(group.data.names).map((row) => (
           <ul class="names">
             {row.map((member) => (
-              <li class="name t-emphasis">{member.name_ja}</li>
+              <li class="name t-emphasis">{localize(member, 'name', lang)}</li>
             ))}
           </ul>
         ))}

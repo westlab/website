@@ -2,36 +2,41 @@
 // Figma: Standardization / IEEE 1451.1.6 Page / IEEE 2992 Page（各 Mobile あり）
 // 規格ごとのページ。パンくず、本文、前後の規格へのリンク。並び順は getStaticPaths の standards の書いた順。
 import { render } from 'astro:content';
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import StandardizationProse from '../../components/StandardizationProse.astro';
-import { getLocalizedDoc } from '../../lib/content';
-import { getPageImage } from '../../lib/pages';
-import { t } from '../../i18n/ui';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import StandardizationProse from '../../../components/StandardizationProse.astro';
+import { getLocalizedDoc } from '../../../lib/content';
+import { getPageImage } from '../../../lib/pages';
+import { t, langPaths, localizePath, standardizationDescription } from '../../../i18n/ui';
 
 export async function getStaticPaths() {
   const standards = ['ieee-1451-1-6', 'ieee-2992'];
-  return standards.map((slug, i) => ({
-    params: { slug },
-    props: { slug, standards, prev: standards[i - 1], next: standards[i + 1] },
-  }));
+  return langPaths(() =>
+    standards.map((slug, i) => ({
+      params: { slug },
+      props: { slug, standards, prev: standards[i - 1], next: standards[i + 1] },
+    })),
+  );
 }
 
-const lang = 'ja' as const;
-const { slug, standards, prev, next } = Astro.props;
-const doc = (await getLocalizedDoc('pagesContent', lang, `standardization/${slug}`))!;
+const { lang, slug, standards, prev, next } = Astro.props;
+// 英語版が未作成のあいだは日本語版で代用する
+const findDoc = async (s: string) =>
+  (await getLocalizedDoc('pagesContent', lang, `standardization/${s}`)) ??
+  (await getLocalizedDoc('pagesContent', 'ja', `standardization/${s}`))!;
+const doc = await findDoc(slug);
 const { Content } = await render(doc);
 const image = await getPageImage('standardization');
-const href = (s: string) => `/standardization/${s}/`;
+const href = (s: string) => localizePath(lang, `/standardization/${s}/`);
 const titles = Object.fromEntries(
   await Promise.all(
-    standards.map(async (s) => [s, (await getLocalizedDoc('pagesContent', lang, `standardization/${s}`))!.data.title]),
+    standards.map(async (s) => [s, (await findDoc(s)).data.title]),
   ),
 );
 ---
 
 <SubPageLayout
   title={doc.data.title}
-  description={`${doc.data.title}の概要と、当研究室の取り組みです。`}
+  description={standardizationDescription(lang, doc.data.title)}
   image={image}
   ogType="article"
   lang={lang}

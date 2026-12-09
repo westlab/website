@@ -1,20 +1,22 @@
 ---
 // Figma: Search Results Page / Search Results Page (Mobile) / Search Results Page (0件)。
 // 検索は Pagefind（ビルド時インデックス）をブラウザで実行する。
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageContent from '../../components/PageContent.astro';
-import SearchBox from '../../components/SearchBox.astro';
-import { getSite } from '../../lib/site';
-import { localize } from '../../lib/localize';
-import { t } from '../../i18n/ui';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageContent from '../../../components/PageContent.astro';
+import SearchBox from '../../../components/SearchBox.astro';
+import { getSite } from '../../../lib/site';
+import { localize } from '../../../lib/localize';
+import { t, langPaths, localizePath } from '../../../i18n/ui';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 const site = await getSite();
 
 const siteName = localize(site, 'name', lang); // BaseLayout が title に付ける名前と同じ
 
 const strings = {
   siteName,
+  searchPath: localizePath(lang, '/search/'),
   filter: t(lang, 'search.form.label'),
   label: t(lang, 'search.label'),
   title: t(lang, 'search.title'),
@@ -31,7 +33,7 @@ const strings = {
 
 <BaseLayout
   title={t(lang, 'search.label')}
-  description={site.page_descriptions.search.ja}
+  description={site.page_descriptions.search[lang]}
   lang={lang}
   indexable={false}
 >
@@ -115,7 +117,7 @@ const strings = {
     function pageHref(q: string, page: number) {
       const p = new URLSearchParams({ q });
       if (page > 1) p.set('page', String(page));
-      return `/search/?${p}`;
+      return `${strings.searchPath}?${p}`;
     }
 
     function renderPagination(q: string, page: number, pages: number) {

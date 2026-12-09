@@ -2,7 +2,7 @@
 // Figma: Homepage の Nav Sections > Section / <名前>（デスクトップ。写真とテキストが左右交互）
 //        Homepage (Mobile) の Nav Card / <名前>（写真の下にテキスト）
 import { localize } from '../lib/localize';
-import { t, type Lang } from '../i18n/ui';
+import { t, localizePath, type Lang } from '../i18n/ui';
 import type { getNavPages } from '../lib/pages';
 
 interface Props {
@@ -17,7 +17,7 @@ const description = localize(page.data, 'description', lang);
 const number = String(index + 1).padStart(2, '0');
 ---
 
-<a class:list={['nav-card', { reverse: index % 2 === 1 }]} href={page.data.href}>
+<a class:list={['nav-card', { reverse: index % 2 === 1 }]} href={localizePath(lang, page.data.href)}>
   <div class="photo">
     <img src={page.data.image} alt="" loading="lazy" />
   </div>

@@ -1,6 +1,6 @@
 import { getNavPages } from './pages';
 import { localize } from './localize';
-import { t, type Lang } from '../i18n/ui';
+import { t, localizePath, stripLang, type Lang } from '../i18n/ui';
 
 // ヘッダーのナビ構成（Header）とパンくず（Breadcrumb）が共有する階層。
 // 第1階層は src/data/pages.yaml、ドロップダウンのサブページはここで定義する。
@@ -34,23 +34,26 @@ const children: Record<string, { key: UiKey; href: string }[]> = {
 };
 
 // path が href のページ、またはその配下か（URL の前方一致）。Header の現在地表示とパンくずが共有する
+// path と href は言語プレフィックスを外した ja 形式で比べる（/en/ がホームの前方一致で全ページに当たらないようにする）
 export function isWithin(path: string, href: string): boolean {
-  return path.startsWith(href);
+  const p = stripLang(path);
+  const h = stripLang(href);
+  return h === '/' ? p === '/' : p.startsWith(h);
 }
 
 export async function getNavItems(lang: Lang): Promise<NavItem[]> {
   const pages = await getNavPages();
   return pages.map((page) => ({
     label: localize(page.data, 'title', lang),
-    href: page.data.href,
-    subs: (children[page.id] ?? []).map((sub) => ({ label: t(lang, sub.key), href: sub.href })),
+    href: localizePath(lang, page.data.href),
+    subs: (children[page.id] ?? []).map((sub) => ({ label: t(lang, sub.key), href: localizePath(lang, sub.href) })),
   }));
 }
 
 // path のページまでの階層（ホームと path 自身を含む）。
 // ナビに無いページ（研究詳細など）は current を渡すと、URL の前方一致で最も深いナビ項目の下に置く。
 export async function getBreadcrumb(lang: Lang, path: string, current?: NavLink): Promise<NavLink[]> {
-  const home = { label: t(lang, 'nav.home'), href: '/' };
+  const home = { label: t(lang, 'nav.home'), href: localizePath(lang, '/') };
   // 親と同じ href のサブページ（/research/ /members/）は親と同名なので、親の1階層として扱う
   const items = await getNavItems(lang);
   const trails: NavLink[][] = [];

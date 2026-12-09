@@ -1,9 +1,11 @@
 ---
-import SubPageLayout from '../../layouts/SubPageLayout.astro';
-import { getNavPage, navPageProps } from '../../lib/pages';
-import { renderLocalizedDoc } from '../../lib/content';
+import SubPageLayout from '../../../layouts/SubPageLayout.astro';
+import { langPaths } from '../../../i18n/ui';
+import { getNavPage, navPageProps } from '../../../lib/pages';
+import { renderLocalizedDoc } from '../../../lib/content';
 
-const lang = 'ja' as const;
+export const getStaticPaths = () => langPaths();
+const { lang } = Astro.props;
 
 const page = await getNavPage('applicants');
 const { Content } = await renderLocalizedDoc(lang, 'applicants');

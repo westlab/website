@@ -2,7 +2,7 @@
 // Figma: Card / 研究トピック（359:521）。アイコン枠+タイトル、要約、「詳しく見る →」。
 import type { CollectionEntry } from 'astro:content';
 import ResearchIcon from './icons/ResearchIcon.astro';
-import { t, type Lang } from '../i18n/ui';
+import { t, localizePath, type Lang } from '../i18n/ui';
 
 interface Props {
   topic: CollectionEntry<'research'> & { slug: string };
@@ -12,7 +12,7 @@ interface Props {
 const { topic, lang = 'ja' } = Astro.props;
 ---
 
-<a class="topic-card" href={`/research/${topic.slug}/`}>
+<a class="topic-card" href={localizePath(lang, `/research/${topic.slug}/`)}>
   <div class="header">
     <span class="icon"><ResearchIcon name={topic.data.icon} /></span>
     <h3 class="title t-item">{topic.data.title}</h3>

@@ -18,7 +18,7 @@
   description_ja: IEEEの標準化活動と、議長を務めた規格の紹介です。
   description_en: Our IEEE standardization activities and the standards we have chaired.
   meta_description_ja: 慶應義塾大学 西研究室のIEEE標準化活動（IEEE 1451.1.6-2025、IEEE 2992-2025）の紹介です。
-  meta_description_en: The IEEE standardization activities of the Nishi Laboratory, Keio University.
+  meta_description_en: IEEE standardization activities (IEEE 1451.1.6-2025 and IEEE 2992-2025) of Nishi Laboratory, Keio University.
 
 - id: members
   title_ja: メンバー
@@ -28,7 +28,7 @@
   description_ja: 研究室メンバーと卒業生の紹介です。
   description_en: Current members and alumni of the lab.
   meta_description_ja: 慶應義塾大学 西研究室のメンバーと卒業生の紹介です。
-  meta_description_en: Current members and alumni of the Nishi Laboratory, Keio University.
+  meta_description_en: Current members and alumni of Nishi Laboratory, Keio University.
 
 - id: publications
   title_ja: 業績
@@ -36,7 +36,7 @@
   image: /images/pages/publications.jpg
   href: /publications/
   description_ja: 論文・国際会議・受賞など、研究室の成果の一覧です。
-  description_en: Journal papers, conference papers, awards and other achievements.
+  description_en: A list of the lab's achievements, including journal papers, international conference papers, and awards.
 
 - id: applicants
   title_ja: 入室・見学
@@ -46,7 +46,7 @@
   description_ja: 研究室への配属を考えている方へ。学部3年生向けです。
   description_en: For international students who wish to join the lab.
   meta_description_ja: 慶應義塾大学 西研究室への配属・見学を考えている学部3年生向けの案内です。
-  meta_description_en: Information for international students who wish to join the Nishi Laboratory, Keio University.
+  meta_description_en: Information for international students who wish to join Nishi Laboratory, Keio University.
 
 - id: links
   title_ja: リンク
@@ -54,7 +54,7 @@
   image: /images/pages/links.jpg
   href: /links/
   description_ja: 学科・大学・共同研究先など、研究室に関連するサイトへのリンク集です。
-  description_en: Links to the department, university, collaborators and related sites.
+  description_en: Links to the department, the university, collaborators, and other related sites.
 
 # ここから下は Nav Card（トップの一覧）を持たないページ。写真だけをここで管理する（nav: false）。
 # 新しいページを足すときは id と image を書く。ナビ・タイトル・説明文は別の場所にある。
