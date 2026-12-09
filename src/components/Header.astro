@@ -23,11 +23,20 @@ const langs = (['ja', 'en'] as const).map((code) => ({
 const isPage = (href: string) => path === href;
 const items = (await getNavItems(lang)).map((item) => {
   const active = isWithin(path, item.href) || item.subs.some((s) => isWithin(path, s.href));
+  // ドロップダウンで強調するのは、URL がいちばん長く一致する1項目だけ
+  // （/standardization/ieee-2992/ で親の /standardization/ まで強調しない）
+  const highlighted = item.subs
+    .filter((sub) => isWithin(path, sub.href))
+    .reduce<string | undefined>((best, sub) => (!best || sub.href.length > best.length ? sub.href : best), undefined);
   return {
     ...item,
     active,
     current: isPage(item.href) ? ('page' as const) : active ? ('true' as const) : undefined,
-    subs: item.subs.map((sub) => ({ ...sub, current: isPage(sub.href) ? ('page' as const) : undefined })),
+    subs: item.subs.map((sub) => ({
+      ...sub,
+      highlighted: sub.href === highlighted,
+      current: isPage(sub.href) ? ('page' as const) : undefined,
+    })),
   };
 });
 ---
@@ -50,7 +59,7 @@ const items = (await getNavItems(lang)).map((item) => {
                 <ul class="dropdown">
                   {item.subs.map((sub) => (
                     <li>
-                      <a class:list={['t-ui', { current: isWithin(path, sub.href) }]} href={sub.href} aria-current={sub.current}>
+                      <a class:list={['t-ui', { current: sub.highlighted }]} href={sub.href} aria-current={sub.current}>
                         {sub.label}
                       </a>
                     </li>
